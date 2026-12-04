@@ -3,7 +3,7 @@
 Watch five models play the sliding-tile game 2048 and see what each one is
 thinking, move by move. Or play it yourself.
 
-**[Play it here](https://charliehubbard7.github.io/2048-rl-sandbox/)**
+**[Play it here](https://www.charliehubbard.org/twos)**
 
 ![The AI's board on the left; on the right, the four moves it compared and a look inside the score of the one it chose](docs/screenshot.png)
 

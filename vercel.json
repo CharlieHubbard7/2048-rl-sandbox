@@ -3,5 +3,12 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "site"
+  "outputDirectory": "site",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://www.charliehubbard.org/twos/:path*",
+      "permanent": true
+    }
+  ]
 }

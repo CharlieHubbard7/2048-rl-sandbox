@@ -3,7 +3,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: [site/**]
+    paths: [site/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -24,8 +24,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Twos lives at charliehubbard.org/twos now. GitHub Pages can't send a
+      # real redirect, so this publishes small pages that forward there, and
+      # tell search engines the new address is the one to keep.
+      - name: Build pages that forward to charliehubbard.org/twos
+        run: |
+          mkdir forward
+          for page in index methodology 404; do
+            to=https://www.charliehubbard.org/twos
+            if [ "$page" = methodology ]; then to=$to/methodology.html; fi
+            printf '<!doctype html><meta charset="utf-8"><title>Twos has moved</title><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"><p>Twos has moved to <a href="%s">%s</a>.</p>\n' "$to" "$to" "$to" "$to" > "forward/$page.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: forward
       - id: deployment
         uses: actions/deploy-pages@v4
